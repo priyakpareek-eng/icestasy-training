@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Icestasy — Sales Intern Training Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1461BF;--blue-dk:#0D47A1;--blue-md:#1976D2;
+  --blue-lt:#E3F2FD;--blue-acc:#64B5F6;
+  --cream:#F7F9FC;--ink:#0D1B2A;--muted:#455A64;--white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--ink);color:var(--white);min-height:100vh}
+
+/* ── COVER ── */
+.cover{
+  min-height:100vh;
+  background:linear-gradient(145deg,#04111F 0%,#0B2455 40%,#1461BF 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:60px 32px 80px;text-align:center;position:relative;overflow:hidden;
+}
+.cover::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(100,181,246,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.cover::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FFFFFF' fill-opacity='0.018'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+
+/* ── LOGO ── */
+.logo-hero{
+  display:block;margin:0 auto 28px;
+  height:100px;width:auto;
+  filter:brightness(0) invert(1);
+  opacity:.95;
+}
+@media(max-width:600px){.logo-hero{height:72px;}}
+
+.brand-title{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(36px,6vw,64px);
+  font-weight:900;letter-spacing:-1.5px;
+  color:#fff;line-height:1.1;margin-bottom:10px;
+}
+.brand-sub{
+  font-size:clamp(14px,2vw,18px);
+  color:rgba(255,255,255,.65);
+  font-weight:500;margin-bottom:14px;letter-spacing:.4px;
+}
+.brand-tagline{
+  font-family:'Fraunces',Georgia,serif;
+  font-style:italic;font-size:clamp(13px,1.6vw,16px);
+  color:var(--blue-acc);margin-bottom:50px;opacity:.9;
+}
+
+/* ── PILLAR GRID ── */
+.pillars{
+  display:grid;grid-template-columns:repeat(2,1fr);
+  gap:18px;max-width:740px;width:100%;position:relative;z-index:1;
+}
+@media(max-width:560px){.pillars{grid-template-columns:1fr;gap:14px;}}
+
+.pcard{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;padding:28px 24px;
+  text-decoration:none;color:#fff;
+  display:flex;flex-direction:column;gap:10px;
+  transition:transform .2s,background .2s,border-color .2s;
+  text-align:left;
+}
+.pcard:hover{
+  background:rgba(255,255,255,.12);
+  border-color:rgba(100,181,246,.45);
+  transform:translateY(-3px);
+}
+.pcard-num{
+  font-size:11px;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--blue-acc);
+}
+.pcard-title{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(16px,2.2vw,20px);font-weight:700;
+  line-height:1.3;color:#fff;
+}
+.pcard-desc{
+  font-size:13px;color:rgba(255,255,255,.60);
+  line-height:1.65;flex:1;
+}
+.pcard-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:4px;
+}
+.pcard-chapters{
+  font-size:11px;font-weight:700;letter-spacing:1px;
+  color:rgba(255,255,255,.40);text-transform:uppercase;
+}
+.pcard-cta{
+  font-size:12px;font-weight:700;
+  color:var(--blue-acc);letter-spacing:.5px;
+  display:flex;align-items:center;gap:4px;
+}
+.pcard-cta::after{content:'→';transition:transform .2s;}
+.pcard:hover .pcard-cta::after{transform:translateX(4px);}
+
+.cover-footer{
+  margin-top:40px;position:relative;z-index:1;
+  font-size:12px;color:rgba(255,255,255,.3);letter-spacing:.5px;
+}
+</style>
+</head>
+<body>
+<div class="cover">
+  <img src="./icestasy_logo.jpg" alt="Icestasy" class="logo-hero">
+  <div class="brand-title">Sales Intern<br>Training Guide</div>
+  <div class="brand-sub">The Complete Playbook &mdash; All 4 Pillars</div>
+  <div class="brand-tagline">"Read every pillar in order. Each builds on the previous one."</div>
+
+  <div class="pillars">
+    <a href="pillar1.html" class="pcard">
+      <div class="pcard-num">Pillar 1 of 4</div>
+      <div class="pcard-title">Ice Cream Fundamentals + Product Knowledge</div>
+      <div class="pcard-desc">Master what makes Icestasy genuinely premium — from dairy fat science and overrun to our 60+ unique, irreplaceable flavours.</div>
+      <div class="pcard-meta">
+        <span class="pcard-chapters">12 Chapters</span>
+        <span class="pcard-cta">Begin</span>
+      </div>
+    </a>
+    <a href="pillar2.html" class="pcard">
+      <div class="pcard-num">Pillar 2 of 4</div>
+      <div class="pcard-title">Manufacturing &amp; Quality Science</div>
+      <div class="pcard-desc">Understand the precise six-stage production process, batch freezer technology, plant-based stabilisers, and FSSAI quality standards.</div>
+      <div class="pcard-meta">
+        <span class="pcard-chapters">4 Chapters</span>
+        <span class="pcard-cta">Begin</span>
+      </div>
+    </a>
+    <a href="pillar3.html" class="pcard">
+      <div class="pcard-num">Pillar 3 of 4</div>
+      <div class="pcard-title">B2B Sales Model</div>
+      <div class="pcard-desc">Learn why restaurants need Icestasy and how the B2B model creates loyal, high-margin client relationships with no advertising required.</div>
+      <div class="pcard-meta">
+        <span class="pcard-chapters">5 Chapters</span>
+        <span class="pcard-cta">Begin</span>
+      </div>
+    </a>
+    <a href="pillar4.html" class="pcard">
+      <div class="pcard-num">Pillar 4 of 4</div>
+      <div class="pcard-title">Business Operations + Growth Strategy</div>
+      <div class="pcard-desc">The complete field playbook — from finding the right restaurant and running the tasting meeting to closing the sale and retaining clients.</div>
+      <div class="pcard-meta">
+        <span class="pcard-chapters">11 Chapters</span>
+        <span class="pcard-cta">Begin</span>
+      </div>
+    </a>
+  </div>
+
+  <p class="cover-footer">Icestasy Sales Intern Training Guide &mdash; 2025</p>
+</div>
+</body>
+</html>

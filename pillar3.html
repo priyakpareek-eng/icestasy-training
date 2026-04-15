@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pillar 3 — B2B Sales Model | Icestasy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1461BF;--blue-dk:#0D47A1;--blue-md:#1976D2;
+  --blue-lt:#E3F2FD;--blue-pale:#F0F7FF;--blue-acc:#64B5F6;
+  --cream:#F7F9FC;--orange:#E65100;--orange-lt:#FFF3E0;
+  --green:#2E7D32;--green-lt:#E8F5E9;--red:#C62828;--red-lt:#FFEBEE;
+  --gold:#F57F17;--gold-lt:#FFFDE7;--ink:#0D1B2A;--muted:#455A64;--white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.72;}
+
+.topnav{
+  background:linear-gradient(135deg,#0B2455,#1461BF);
+  padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(13,26,42,.28);
+}
+.topnav-logo{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.95;display:block;}
+.topnav-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.5px;white-space:nowrap;}
+.topnav-back{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px;
+  padding:7px 14px;border-radius:20px;text-decoration:none;
+  transition:background .18s;white-space:nowrap;
+}
+.topnav-back:hover{background:rgba(255,255,255,.22);}
+
+.phead{
+  background:linear-gradient(145deg,#04111F 0%,#0B2455 45%,#1461BF 100%);
+  padding:48px 40px 44px;position:relative;overflow:hidden;
+}
+.phead::after{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:320px;height:320px;border-radius:50%;
+  background:rgba(100,181,246,.07);pointer-events:none;
+}
+.phead-logo{height:72px;width:auto;filter:brightness(0) invert(1);opacity:.95;margin-bottom:24px;display:block;}
+.pillar-badge{
+  display:inline-block;background:rgba(100,181,246,.18);
+  border:1px solid rgba(100,181,246,.35);
+  color:var(--blue-acc);font-size:11px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;margin-bottom:14px;
+}
+.phead-title{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(26px,4vw,40px);font-weight:900;
+  color:#fff;line-height:1.15;margin-bottom:10px;
+}
+.phead-sub{font-size:15px;color:rgba(255,255,255,.62);font-weight:500;max-width:560px;}
+
+.pilotnav{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:24px 40px;background:#fff;border-top:2px solid var(--blue-lt);
+  position:sticky;bottom:0;z-index:150;
+  box-shadow:0 -4px 20px rgba(13,26,42,.08);
+}
+.pilotnav-group{display:flex;gap:10px;}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  padding:9px 20px;border-radius:24px;letter-spacing:.3px;
+  transition:all .18s;white-space:nowrap;
+}
+.nav-btn-back{background:var(--cream);color:var(--blue-dk);border:2px solid var(--blue-lt);}
+.nav-btn-back:hover{background:var(--blue-lt);}
+.nav-btn-next{background:var(--blue);color:#fff;border:2px solid var(--blue);}
+.nav-btn-next:hover{background:var(--blue-dk);border-color:var(--blue-dk);}
+.nav-btn-prev{background:var(--cream);color:var(--muted);border:2px solid #DDE5EE;}
+.nav-btn-prev:hover{background:#DDE5EE;}
+.pilotnav-center{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;}
+
+.sec{padding:28px 40px;}
+@media(max-width:600px){.sec,.phead{padding:20px 18px;}.pilotnav{padding:16px 18px;}}
+p{margin-bottom:12px;}
+
+.chap{
+  margin:40px 0 16px;padding:0 0 16px;
+  border-bottom:2px solid var(--blue-lt);
+}
+.chap-tag{
+  font-size:10px;font-weight:800;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--blue);margin-bottom:6px;
+}
+.chap h2{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(20px,3vw,26px);font-weight:700;
+  color:var(--blue-dk);margin:0;line-height:1.25;
+}
+
+.box{border-radius:12px;padding:18px 22px;margin:16px 0;}
+.box-title{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;}
+.box-body{font-size:14px;font-weight:500;line-height:1.7;}
+.box-blue{background:var(--blue-lt);border-left:5px solid var(--blue);}
+.box-blue .box-title{color:var(--blue-dk);}
+.box-orange{background:var(--orange-lt);border-left:5px solid var(--orange);}
+.box-orange .box-title{color:var(--orange);}
+.box-green{background:var(--green-lt);border-left:5px solid var(--green);}
+.box-green .box-title{color:var(--green);}
+.box-gold{background:var(--gold-lt);border-left:5px solid var(--gold);}
+.box-gold .box-title{color:var(--gold);}
+
+.tw{overflow-x:auto;margin:16px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{background:var(--blue);color:#fff;padding:11px 15px;text-align:left;font-weight:800;font-size:13px;}
+td{padding:10px 15px;border-bottom:1px solid #D6E8FA;vertical-align:top;}
+tr:nth-child(even) td{background:var(--blue-lt);}
+
+.side{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.sc{border-radius:12px;padding:18px;}
+.sc h4{font-size:13px;font-weight:800;margin-bottom:10px;}
+.sc ul{list-style:none;padding:0;}
+.sc li{padding:3px 0;font-size:13px;font-weight:500;padding-left:14px;position:relative;}
+.sc li::before{content:'—';position:absolute;left:0;color:currentColor;opacity:.5;}
+.sc-blue{background:var(--blue-lt);}.sc-blue h4{color:var(--blue-dk);}
+.sc-orange{background:var(--orange-lt);}.sc-orange h4{color:var(--orange);}
+@media(max-width:600px){.side{grid-template-columns:1fr;}}
+
+.stats{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap;}
+.stat{flex:1;min-width:100px;background:var(--blue);border-radius:12px;padding:16px;text-align:center;color:#fff;}
+.stat .n{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:900;}
+.stat .l{font-size:11px;font-weight:700;opacity:.82;}
+
+.summary{
+  background:linear-gradient(135deg,#0B2455,#1461BF);
+  border-radius:16px;padding:28px;margin:24px 0 0;color:#fff;
+}
+.summary h3{color:var(--blue-acc);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.summary ul{list-style:none;padding:0;}
+.summary li{padding:4px 0;font-size:13.5px;font-weight:500;padding-left:18px;position:relative;}
+.summary li::before{content:'→';position:absolute;left:0;color:var(--blue-acc);}
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <img src="./icestasy_logo.jpg" alt="Icestasy" class="topnav-logo">
+  <span class="topnav-label">Pillar 3 — B2B Sales Model</span>
+  <a href="index.html" class="topnav-back">← Main Page</a>
+</nav>
+
+<div class="phead">
+  <img src="./icestasy_logo.jpg" alt="Icestasy" class="phead-logo">
+  <div class="pillar-badge">Pillar 3 of 4</div>
+  <div class="phead-title">The B2B Sales Model</div>
+  <div class="phead-sub">Why restaurants need Icestasy — and why B2B is the strategically superior choice for building lasting, profitable client relationships.</div>
+</div>
+
+<div class="sec">
+
+<div class="chap">
+  <div class="chap-tag">Chapter 1</div>
+  <h2>B2B vs B2C — What These Terms Mean</h2>
+</div>
+
+<div class="side">
+<div class="sc sc-blue"><h4>B2B — Icestasy's Model</h4><ul>
+<li>Sells to restaurants in bulk, not to consumers</li>
+<li>Relationship-based, long-term accounts</li>
+<li>High order values per transaction</li>
+<li>The restaurant serves it to their own customers</li>
+<li>No advertising or supermarket shelf space required</li>
+<li>A loyal client generates automatic weekly reorders</li>
+</ul></div>
+<div class="sc sc-orange"><h4>B2C — Amul and Naturals</h4><ul>
+<li>Sells directly to consumers via retail stores</li>
+<li>Requires significant ongoing advertising investment</li>
+<li>Competes on price against every other brand on the shelf</li>
+<li>Needs a freezer installed at every retail outlet</li>
+<li>High marketing, distribution, and retail management costs</li>
+<li>Consumer loyalty is inherently unpredictable</li>
+</ul></div>
+</div>
+
+<div class="box box-blue">
+  <div class="box-title">Why Icestasy Chose B2B</div>
+  <div class="box-body">Opening a retail parlour in Mumbai requires enormous ongoing rent and marketing spend. Placing products in supermarkets requires a freezer at every store, which was not feasible at Icestasy's founding. Catering clients typically settle invoices only at year-end. Restaurants offered the most viable and sustainable path. Long-term relationships, high margins, no advertising required. A restaurant that trusts the product orders reliably every week without prompting.</div>
+</div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 2</div>
+  <h2>How a Restaurant Makes Profit From Ice Cream</h2>
+</div>
+<p>The most important concept for every sales intern: a restaurant owner is not purchasing ice cream. They are purchasing profit. Your job in every meeting is to make that profit visible.</p>
+
+<div class="box box-green">
+  <div class="box-title">The Profit Math That Matters</div>
+  <div class="box-body">Icestasy's landed price per scoop to the restaurant: Rs.40 to Rs.50<br>The restaurant sells one scoop to a customer: Rs.150 to Rs.300<br>Profit per scoop: Rs.100 to Rs.250, representing 3x to 6x return on cost<br><br>A unique flavour supports a higher menu price of Rs.200 or above per scoop<br>A generic ice cream limits the menu price to Rs.80 to Rs.100<br><br>Conclusion: Premium ice cream enables premium dessert pricing, which generates substantially more profit per table served</div>
+</div>
+
+<div class="box box-orange">
+  <div class="box-title">How to Use This in a Meeting</div>
+  <div class="box-body">Do not open by discussing the bulk pack price. Instead, frame it this way: For every scoop you sell, you keep Rs.150 to Rs.200 in profit. On a busy evening with 20 dessert orders, that is Rs.3,000 to Rs.4,000 in dessert profit. Has your current ice cream supplier ever helped you think about it this way?</div>
+</div>
+
+<div class="stats">
+<div class="stat"><div class="n">3x–6x</div><div class="l">Return Per Scoop</div></div>
+<div class="stat"><div class="n">Rs.200</div><div class="l">Premium Scoop Price</div></div>
+<div class="stat"><div class="n">2,000+</div><div class="l">Restaurant Accounts</div></div>
+<div class="stat"><div class="n">8 yrs</div><div class="l">In Operation</div></div>
+</div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 3</div>
+  <h2>Understanding the Restaurant Owner</h2>
+</div>
+<p>95% of new restaurants in India fail within 2 years. Understanding this reality helps you select the right targets and speak to the concerns that genuinely drive decisions.</p>
+
+<div class="tw"><table>
+<tr><th>What Creates Stress for a Restaurant Owner?</th><th>How Icestasy Addresses It</th></tr>
+<tr><td>Cash flow pressure and delayed payments to suppliers</td><td>Icestasy requires upfront payment. Clean, honest, and no credit traps for either party.</td></tr>
+<tr><td>Customers need reasons to return and recommend</td><td>Icestasy's flavours are available nowhere else. They become a talking point.</td></tr>
+<tr><td>High staff turnover creates constant training burden</td><td>Icestasy ice cream requires no skill to serve. Scoop and plate.</td></tr>
+<tr><td>Desserts are typically an afterthought on most menus</td><td>Icestasy's range makes the dessert section genuinely memorable for guests.</td></tr>
+<tr><td>Supplier reliability and delivery consistency are persistent problems</td><td>8 years in operation, 2000+ restaurant accounts, T+1 delivery in Mumbai, Pune, and Bangalore.</td></tr>
+</table></div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 4</div>
+  <h2>Qualifying Restaurants — Who to Pursue</h2>
+</div>
+
+<div class="box box-gold">
+  <div class="box-title">Target the Right Restaurants</div>
+  <div class="box-body">Good targets: Operating for 3 or more years, dessert section on the menu, dish price of Rs.150 or above, cost for two approximately Rs.500 or above, owner is accessible.<br><br>Avoid: Restaurants opened less than a year ago (high failure rate, payment risk), very inexpensive menus, any restaurant where only the purchase manager is available.</div>
+</div>
+
+<div class="tw"><table>
+<tr><th>Good Target</th><th>Avoid</th><th>Reason</th></tr>
+<tr><td>Operating 3+ years</td><td>Opened less than 1 year ago</td><td>Established restaurants have reliable cash flow. New ones fail at high rates.</td></tr>
+<tr><td>Dessert section exists on the menu</td><td>No desserts listed at all</td><td>A dessert section means the owner already values this category.</td></tr>
+<tr><td>Dish price Rs.150+, cost for two Rs.500+</td><td>Very cheap menu throughout</td><td>Premium food environment creates the context for premium ice cream.</td></tr>
+<tr><td>Owner is reachable and willing to engage</td><td>Only the purchase manager available</td><td>Purchase managers cannot approve premium product decisions. The owner must be involved.</td></tr>
+<tr><td>Continental, Asian, or cafe-style cuisine</td><td>Basic roadside dhaba format</td><td>Cuisine type must support a premium dessert proposition at a matching price point.</td></tr>
+</table></div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 5</div>
+  <h2>The Competitive Landscape in B2B</h2>
+</div>
+<p>Most restaurants today purchase cheap frozen desserts or commodity ice cream because better alternatives are not widely known in the B2B channel. The B2B ice cream market in India has seen very little meaningful change since the 1960s. That stagnation is Icestasy's opportunity.</p>
+
+<div class="box box-blue">
+  <div class="box-title">Why Icestasy Can Win This Market</div>
+  <div class="box-body">The vast majority of B2B ice cream suppliers compete exclusively on price and offer interchangeable products. Icestasy competes on product quality, flavour uniqueness, and service reliability. A restaurant that adopts Icestasy is not making a commodity purchase. They are making a strategic menu decision that directly affects how their guests experience the restaurant. That is a fundamentally different kind of sale and it creates a far more durable client relationship.</div>
+</div>
+
+<div class="summary">
+  <h3>Pillar 3 Summary</h3>
+  <ul>
+    <li>B2B means selling to restaurants in bulk, not to consumers through retail</li>
+    <li>The model requires no advertising and generates loyal repeat orders from satisfied clients</li>
+    <li>Restaurants earn 3x to 6x profit per scoop — make this calculation visible in every meeting</li>
+    <li>Target established, stable, premium restaurants with accessible owners</li>
+    <li>95% of new restaurants fail — apply strict qualification criteria before investing time</li>
+    <li>The B2B ice cream market is underdeveloped and largely ignored — that is the opportunity Icestasy has built a business on</li>
+  </ul>
+</div>
+
+</div><!-- end sec -->
+
+<nav class="pilotnav">
+  <a href="index.html" class="nav-btn nav-btn-back">← Back to Main Page</a>
+  <span class="pilotnav-center">Pillar 3 of 4</span>
+  <div class="pilotnav-group">
+    <a href="pillar2.html" class="nav-btn nav-btn-prev">← Pillar 2</a>
+    <a href="pillar4.html" class="nav-btn nav-btn-next">Next: Growth Strategy →</a>
+  </div>
+</nav>
+
+</body>
+</html>

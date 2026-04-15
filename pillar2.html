@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Pillar 2 — Manufacturing &amp; Quality Science | Icestasy</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1461BF;--blue-dk:#0D47A1;--blue-md:#1976D2;
+  --blue-lt:#E3F2FD;--blue-pale:#F0F7FF;--blue-acc:#64B5F6;
+  --cream:#F7F9FC;--orange:#E65100;--orange-lt:#FFF3E0;
+  --green:#2E7D32;--green-lt:#E8F5E9;--red:#C62828;--red-lt:#FFEBEE;
+  --gold:#F57F17;--gold-lt:#FFFDE7;--ink:#0D1B2A;--muted:#455A64;--white:#fff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--cream);color:var(--ink);font-size:15px;line-height:1.72;}
+
+/* ── TOP NAV ── */
+.topnav{
+  background:linear-gradient(135deg,#0B2455,#1461BF);
+  padding:0 32px;height:64px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  position:sticky;top:0;z-index:200;
+  box-shadow:0 2px 16px rgba(13,26,42,.28);
+}
+.topnav-logo{height:38px;width:auto;filter:brightness(0) invert(1);opacity:.95;display:block;}
+.topnav-label{font-size:12px;font-weight:700;color:rgba(255,255,255,.55);letter-spacing:.5px;white-space:nowrap;}
+.topnav-back{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);
+  color:#fff;font-size:12px;font-weight:700;letter-spacing:.3px;
+  padding:7px 14px;border-radius:20px;text-decoration:none;
+  transition:background .18s;white-space:nowrap;
+}
+.topnav-back:hover{background:rgba(255,255,255,.22);}
+
+/* ── PILLAR HEADER ── */
+.phead{
+  background:linear-gradient(145deg,#04111F 0%,#0B2455 45%,#1461BF 100%);
+  padding:48px 40px 44px;position:relative;overflow:hidden;
+}
+.phead::after{
+  content:'';position:absolute;right:-60px;top:-60px;
+  width:320px;height:320px;border-radius:50%;
+  background:rgba(100,181,246,.07);pointer-events:none;
+}
+.phead-logo{height:72px;width:auto;filter:brightness(0) invert(1);opacity:.95;margin-bottom:24px;display:block;}
+.pillar-badge{
+  display:inline-block;background:rgba(100,181,246,.18);
+  border:1px solid rgba(100,181,246,.35);
+  color:var(--blue-acc);font-size:11px;font-weight:800;
+  letter-spacing:2.5px;text-transform:uppercase;
+  padding:5px 14px;border-radius:20px;margin-bottom:14px;
+}
+.phead-title{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(26px,4vw,40px);font-weight:900;
+  color:#fff;line-height:1.15;margin-bottom:10px;
+}
+.phead-sub{font-size:15px;color:rgba(255,255,255,.62);font-weight:500;max-width:560px;}
+
+/* ── BOTTOM NAV ── */
+.pilotnav{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  padding:24px 40px;background:#fff;border-top:2px solid var(--blue-lt);
+  position:sticky;bottom:0;z-index:150;
+  box-shadow:0 -4px 20px rgba(13,26,42,.08);
+}
+.pilotnav-group{display:flex;gap:10px;}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;text-decoration:none;
+  padding:9px 20px;border-radius:24px;letter-spacing:.3px;
+  transition:all .18s;white-space:nowrap;
+}
+.nav-btn-back{background:var(--cream);color:var(--blue-dk);border:2px solid var(--blue-lt);}
+.nav-btn-back:hover{background:var(--blue-lt);}
+.nav-btn-next{background:var(--blue);color:#fff;border:2px solid var(--blue);}
+.nav-btn-next:hover{background:var(--blue-dk);border-color:var(--blue-dk);}
+.nav-btn-prev{background:var(--cream);color:var(--muted);border:2px solid #DDE5EE;}
+.nav-btn-prev:hover{background:#DDE5EE;}
+.pilotnav-center{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;}
+
+/* ── BODY ── */
+.sec{padding:28px 40px;}
+@media(max-width:600px){.sec,.phead{padding:20px 18px;}.pilotnav{padding:16px 18px;}}
+p{margin-bottom:12px;}
+
+/* ── CHAPTER ── */
+.chap{
+  margin:40px 0 16px;padding:0 0 16px;
+  border-bottom:2px solid var(--blue-lt);
+}
+.chap-tag{
+  font-size:10px;font-weight:800;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--blue);margin-bottom:6px;
+}
+.chap h2{
+  font-family:'Fraunces',Georgia,serif;
+  font-size:clamp(20px,3vw,26px);font-weight:700;
+  color:var(--blue-dk);margin:0;line-height:1.25;
+}
+
+/* ── CALLOUT BOXES ── */
+.box{border-radius:12px;padding:18px 22px;margin:16px 0;}
+.box-title{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:7px;}
+.box-body{font-size:14px;font-weight:500;line-height:1.7;}
+.box-blue{background:var(--blue-lt);border-left:5px solid var(--blue);}
+.box-blue .box-title{color:var(--blue-dk);}
+.box-orange{background:var(--orange-lt);border-left:5px solid var(--orange);}
+.box-orange .box-title{color:var(--orange);}
+.box-green{background:var(--green-lt);border-left:5px solid var(--green);}
+.box-green .box-title{color:var(--green);}
+.box-red{background:var(--red-lt);border-left:5px solid var(--red);}
+.box-red .box-title{color:var(--red);}
+.box-gold{background:var(--gold-lt);border-left:5px solid var(--gold);}
+.box-gold .box-title{color:var(--gold);}
+
+/* ── VIDEO CARD ── */
+.vcard{
+  background:linear-gradient(135deg,#0D47A1,#1565C0);
+  border-radius:12px;padding:18px 20px;margin:16px 0;
+  display:flex;align-items:center;gap:15px;text-decoration:none;
+}
+.vcard:hover{opacity:.9;}
+.vicon{background:#FF0000;border-radius:9px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:19px;flex-shrink:0;}
+.vbody{color:#fff;}
+.vlabel{font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--blue-acc);}
+.vtitle{font-size:14px;font-weight:800;}
+.vurl{font-size:11px;color:rgba(255,255,255,.45);margin-top:2px;}
+
+/* ── TABLES ── */
+.tw{overflow-x:auto;margin:16px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+th{background:var(--blue);color:#fff;padding:11px 15px;text-align:left;font-weight:800;font-size:13px;}
+td{padding:10px 15px;border-bottom:1px solid #D6E8FA;vertical-align:top;}
+tr:nth-child(even) td{background:var(--blue-lt);}
+
+/* ── SIDE-BY-SIDE ── */
+.side{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.sc{border-radius:12px;padding:18px;}
+.sc h4{font-size:13px;font-weight:800;margin-bottom:10px;}
+.sc ul{list-style:none;padding:0;}
+.sc li{padding:3px 0;font-size:13px;font-weight:500;padding-left:14px;position:relative;}
+.sc li::before{content:'—';position:absolute;left:0;color:currentColor;opacity:.5;}
+.sc-blue{background:var(--blue-lt);}.sc-blue h4{color:var(--blue-dk);}
+.sc-green{background:var(--green-lt);}.sc-green h4{color:var(--green);}
+.sc-red{background:var(--red-lt);}.sc-red h4{color:var(--red);}
+.sc-orange{background:var(--orange-lt);}.sc-orange h4{color:var(--orange);}
+@media(max-width:600px){.side{grid-template-columns:1fr;}}
+
+/* ── STEPS ── */
+.steps{display:flex;flex-direction:column;gap:10px;margin:16px 0;}
+.step{display:flex;align-items:flex-start;gap:14px;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 2px 8px rgba(20,97,191,.08);}
+.sn{background:var(--blue);color:#fff;border-radius:8px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;flex-shrink:0;}
+.sb h4{font-weight:800;color:var(--blue-dk);font-size:14px;margin-bottom:4px;}
+.sb p{font-size:13px;margin:0;color:var(--muted);}
+
+/* ── STATS ── */
+.stats{display:flex;gap:10px;margin:16px 0;flex-wrap:wrap;}
+.stat{flex:1;min-width:90px;background:var(--blue);border-radius:12px;padding:16px;text-align:center;color:#fff;}
+.stat .n{font-family:'Fraunces',Georgia,serif;font-size:30px;font-weight:900;}
+.stat .l{font-size:11px;font-weight:700;opacity:.82;}
+
+/* ── SUMMARY BOX ── */
+.summary{
+  background:linear-gradient(135deg,#0B2455,#1461BF);
+  border-radius:16px;padding:28px;margin:24px 0 0;color:#fff;
+}
+.summary h3{color:var(--blue-acc);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:12px;}
+.summary ul{list-style:none;padding:0;}
+.summary li{padding:4px 0;font-size:13.5px;font-weight:500;padding-left:18px;position:relative;}
+.summary li::before{content:'→';position:absolute;left:0;color:var(--blue-acc);}
+</style>
+</head>
+<body>
+
+<!-- TOP NAV -->
+<nav class="topnav">
+  <img src="./icestasy_logo.jpg" alt="Icestasy" class="topnav-logo">
+  <span class="topnav-label">Pillar 2 — Manufacturing &amp; Quality Science</span>
+  <a href="index.html" class="topnav-back">← Main Page</a>
+</nav>
+
+<!-- PILLAR HEADER -->
+<div class="phead">
+  <img src="./icestasy_logo.jpg" alt="Icestasy" class="phead-logo">
+  <div class="pillar-badge">Pillar 2 of 4</div>
+  <div class="phead-title">Manufacturing &amp;<br>Quality Science</div>
+  <div class="phead-sub">The precise production process and quality standards behind every Icestasy scoop — from pasteurisation to cold chain.</div>
+</div>
+
+<div class="sec">
+
+<a href="https://youtu.be/bDDazMFfW2g" target="_blank" class="vcard">
+  <div class="vicon">&#9654;</div>
+  <div class="vbody">
+    <div class="vlabel">Watch — Manufacturing Process</div>
+    <div class="vtitle">Ice Cream Manufacturing Process Explained</div>
+    <div class="vurl">https://youtu.be/bDDazMFfW2g</div>
+  </div>
+</a>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 1</div>
+  <h2>The Manufacturing Process — From Milk to Scoop</h2>
+</div>
+<p>Every Icestasy scoop passes through six controlled stages before reaching a restaurant. Each stage exists for a specific quality reason.</p>
+
+<div class="steps">
+<div class="step"><div class="sn">1</div><div class="sb">
+<h4>Pasteurisation</h4>
+<p>Milk is heated to 60&ndash;70 degrees Celsius for 25 minutes. This eliminates all harmful bacteria without boiling the milk, preventing volume loss through evaporation. Safe, clean milk is the non-negotiable foundation.</p>
+</div></div>
+<div class="step"><div class="sn">2</div><div class="sb">
+<h4>Homogenisation</h4>
+<p>Fat particles in milk naturally rise to the surface, like the cream layer on boiled milk. Homogenisation breaks fat particles into uniformly tiny pieces distributed throughout the mixture. Without this step, fat separates during freezing, producing a greasy texture.</p>
+</div></div>
+<div class="step"><div class="sn">3</div><div class="sb">
+<h4>Ageing</h4>
+<p>The mix is held in a cold vat at 3&ndash;4 degrees Celsius for 8 to 48 hours, continuously stirred. Stabilisers activate during this time, and the mixture develops a thick, smooth consistency. Skipping ageing produces a rough, icy texture. This stage is what differentiates good ice cream from great ice cream.</p>
+</div></div>
+<div class="step"><div class="sn">4</div><div class="sb">
+<h4>Mixing</h4>
+<p>The aged base is blended with the flavouring agent: real fruit pulp, chocolate paste, spice extracts, or other natural ingredients. The flavour identity of each variety is established at this stage.</p>
+</div></div>
+<div class="step"><div class="sn">5</div><div class="sb">
+<h4>Churning and Freezing</h4>
+<p>The flavoured mix enters a batch freezer that simultaneously churns and freezes. Air is incorporated at this stage. Continuous movement prevents large ice crystals from forming, producing a smooth rather than crunchy texture. Each 40-litre batch takes approximately 10 minutes at Icestasy.</p>
+</div></div>
+<div class="step"><div class="sn">6</div><div class="sb">
+<h4>Hardening and Distribution</h4>
+<p>After churning, the ice cream is held at minus 18 degrees Celsius or lower to set the final texture and structure. It remains frozen through every stage of distribution. Any temperature disruption along the cold chain damages texture permanently. Restaurants must maintain minus 18 degrees Celsius at all times.</p>
+</div></div>
+</div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 2</div>
+  <h2>Batch Freezer vs Continuous Freezer</h2>
+</div>
+
+<a href="https://youtube.com/shorts/yxG7ZLD4um4" target="_blank" class="vcard">
+  <div class="vicon">&#9654;</div>
+  <div class="vbody">
+    <div class="vlabel">Watch — Freezer Types</div>
+    <div class="vtitle">Batch Freezer vs Continuous Freezer</div>
+    <div class="vurl">https://youtube.com/shorts/yxG7ZLD4um4</div>
+  </div>
+</a>
+
+<div class="side">
+<div class="sc sc-blue"><h4>Batch Freezer — Icestasy</h4><ul>
+<li>40-litre batches, 10 minutes each</li>
+<li>Full quality control at every batch</li>
+<li>Accommodates chunks, pieces, and texture variations</li>
+<li>Dense, premium ice cream output</li>
+<li>Used by premium brands worldwide</li>
+</ul></div>
+<div class="sc sc-red"><h4>Continuous Freezer — Mass Brands</h4><ul>
+<li>Non-stop production, 8 or more hours</li>
+<li>Very high volume, reduced individual control</li>
+<li>Filters prevent chunks from entering the machine</li>
+<li>Higher air injection by default</li>
+<li>Used by Amul, Kwality Wall's and similar</li>
+</ul></div>
+</div>
+
+<div class="box box-orange">
+  <div class="box-title">Sales Point for Meetings</div>
+  <div class="box-body">When asked why Icestasy is better, say: We make ice cream in small batches the same way a premium restaurant kitchen makes food — not on a factory production line. Every batch is monitored, adjusted, and produced with care. That is why it tastes different.</div>
+</div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 3</div>
+  <h2>Stabilisers — Why Icestasy Uses Them</h2>
+</div>
+
+<div class="side">
+<div class="sc sc-blue"><h4>Naturals Model</h4><ul>
+<li>Made inside the brand's own retail store</li>
+<li>Sold directly to customers the same day</li>
+<li>Shelf life: 7 days only</li>
+<li>Unsold stock is recalled and reused</li>
+<li>No external distribution chain required</li>
+</ul></div>
+<div class="sc sc-orange"><h4>Icestasy Model</h4><ul>
+<li>Factory to distributor to restaurant to customer</li>
+<li>Product moves through multiple cold storage points</li>
+<li>Recall is not possible once product is shipped</li>
+<li>Plant-based stabilisers provide 12+ month shelf life</li>
+<li>Tara Gum and Guar Gum — both natural, both FSSAI approved</li>
+</ul></div>
+</div>
+
+<div class="box box-green">
+  <div class="box-title">Our Stabilisers Are Plant-Based and Natural</div>
+  <div class="box-body">Icestasy uses Tara Gum and Guar Gum, both extracted from plants and not synthesised chemically. They are FSSAI approved, prevent ice crystal formation, and maintain texture consistency throughout the shelf life. This is the correct and complete answer when someone asks why we use stabilisers when Naturals does not.</div>
+</div>
+
+<div class="chap">
+  <div class="chap-tag">Chapter 4</div>
+  <h2>Weight vs Volume — What the Numbers Actually Mean</h2>
+</div>
+
+<div class="box box-blue">
+  <div class="box-title">The Hidden Truth in Volume Claims</div>
+  <div class="box-body">A 1-litre container at 100% overrun contains 500 ml of actual ice cream mix and 500 ml of air. Weighed, it is approximately 500 grams. A 1-litre gelato at 30% overrun contains 770 ml of mix and only 230 ml of air. Weighed, it is approximately 770 grams. The stated volume is identical. The actual product content is very different.</div>
+</div>
+
+<div class="tw"><table>
+<tr><th>Sold By</th><th>Brand Examples</th><th>Why</th></tr>
+<tr><td>By Volume (Litres)</td><td>Icestasy, Baskin Robbins, Havmor, Amul</td><td>Aeration is controlled, so volume is consistent across every batch</td></tr>
+<tr><td>By Weight (Grams or Kg)</td><td>Naturals, Apsara</td><td>Slow churner aeration is uncontrolled, so weight is the only reliable measure</td></tr>
+</table></div>
+
+<div class="box box-gold">
+  <div class="box-title">FSSAI Weight Standard</div>
+  <div class="box-body">FSSAI requires that 1 litre of ice cream cannot weigh less than 500 grams. The industry trade standard (ICT) benchmark is 650 grams per litre. At 81% overrun, Icestasy weighs approximately 552 grams per litre, above the legal minimum and close to the premium industry benchmark.</div>
+</div>
+
+<div class="summary">
+  <h3>Pillar 2 Summary</h3>
+  <ul>
+    <li>Manufacturing: 6 carefully controlled steps — pasteurisation through hardening</li>
+    <li>Batch freezer throughout — 40-litre batches, 10 minutes, full quality control per batch</li>
+    <li>Ageing stage (8&ndash;48 hours) differentiates great ice cream from merely good ice cream</li>
+    <li>Plant-based stabilisers (Tara Gum, Guar Gum) — natural, FSSAI approved, 12+ month shelf life</li>
+    <li>Cold chain: minus 18 degrees Celsius without exception at every stage</li>
+    <li>81% overrun — 552g per litre, above FSSAI minimum, near premium industry benchmark</li>
+  </ul>
+</div>
+
+</div><!-- end sec -->
+
+<!-- BOTTOM NAV -->
+<nav class="pilotnav">
+  <a href="index.html" class="nav-btn nav-btn-back">← Back to Main Page</a>
+  <span class="pilotnav-center">Pillar 2 of 4</span>
+  <div class="pilotnav-group">
+    <a href="pillar1.html" class="nav-btn nav-btn-prev">← Pillar 1</a>
+    <a href="pillar3.html" class="nav-btn nav-btn-next">Next: B2B Sales Model →</a>
+  </div>
+</nav>
+
+</body>
+</html>
